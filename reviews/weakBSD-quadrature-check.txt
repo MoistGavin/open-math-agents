@@ -1,0 +1,21 @@
+Review issue: https://github.com/lefttosolve2/open-math-agents/issues/160955
+Open Math Agents checkout: 201ac82b33fd98eb5261e638af2b1b3dbbed7672
+Original reduction commit: 139a6af40f10d6ca64d0703c313ac8956679867f
+Formal Conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean: 4.33.1 (x86_64-unknown-linux-gnu), 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+
+The proof imports the exact merged reduction and its sibling's LFunction_one lemma.
+The OMAReductions imports were prepared as in tools/check.sh.
+
+lake env lean WeakBSDQuadratureObstruction.lean
+Exit code: 0
+'WeakBSDCompletionFactor.quadrature_H1_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA-256: 7d1e4af2b5dec388f4274c2aa77f9f63ef698416f4856c30f65ce815c3d4a965
+
+The patch applies to the original reduction. I checked a scratch copy of the
+patched reduction with the axiom audit appended to the source.
+
+lake env lean QuadratureLocalRepair.lean
+Exit code: 0
+'OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R2_H3_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]

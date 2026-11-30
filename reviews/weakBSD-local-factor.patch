@@ -1,0 +1,29 @@
+--- a/reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H3.R2.lean
++++ b/reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H3.R2.lean
+@@ -1093,7 +1093,7 @@
+ def H1 : Prop := ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],
+     ∃ (α : ℝ) (L G : ℂ → ℂ) (P : WeakFEPair ℂ),
+       0<α ∧ HasseWeil.HasAnalyticContinuation E L ∧ AnalyticAt ℂ G 1 ∧ G 1≠0 ∧
+-      IsStrongFEPair P ∧ P.k=2 ∧ P.g=P.f ∧ P.Λ=G*L ∧ (∀ t : ℝ, 0<t → (P.f t).im=0) ∧
++      IsStrongFEPair P ∧ P.k=2 ∧ P.g=P.f ∧ P.Λ =ᶠ[𝓝 (1 : ℂ)] G * L ∧ (∀ t : ℝ, 0<t → (P.f t).im=0) ∧
+       ∀ t : ℝ, 0<t → (P.f t).re =
+         ∑' n : ℕ, (E.LFunction (n+1):ℝ)*Real.exp (-(α*((n:ℝ)+1))*t)
+ 
+@@ -1104,7 +1104,7 @@
+     let a (n : ℕ) := (E.LFunction (n+1):ℝ)
+     0<α → HasseWeil.HasAnalyticContinuation E L → L 1=0 → deriv L 1=0 →
+     IsStrongFEPair P → P.k=2 → P.g=P.f →
+-    (∃ G : ℂ → ℂ, AnalyticAt ℂ G 1 ∧ G 1≠0 ∧ P.Λ=G*L) →
++    (∃ G : ℂ → ℂ, AnalyticAt ℂ G 1 ∧ G 1≠0 ∧ P.Λ =ᶠ[𝓝 (1 : ℂ)] G * L) →
+     (∀ t : ℝ, 0<t → (P.f t).im=0) →
+     (∀ t : ℝ, 0<t → (P.f t).re=∑' n : ℕ, a n*Real.exp (-(α*((n:ℝ)+1))*t)) →
+     ∃ j M J D : ℕ, 2≤j ∧ j≤Module.finrank ℤ E.Point ∧ 0<D ∧
+@@ -1174,7 +1174,7 @@
+     simp only [Complex.smul_re,smul_eq_mul]
+     rw [hFourier t (by linarith only [show 1<t from ht])]
+   have H : iteratedDeriv j (G*L) 1≠0 := by
+-    rw [← hprod,central_derivative_eq_tail_logMoment hP hk hSelf j]
++    rw [← hprod.iteratedDeriv_eq j, central_derivative_eq_tail_logMoment hP hk hSelf j]
+     exact mul_ne_zero hParity tail
+   obtain ⟨k,hkj,hn⟩ := nonzero_derivative_of_product (hL.1 1) hG H
+   have pos := norm_pos_iff.mpr hn
